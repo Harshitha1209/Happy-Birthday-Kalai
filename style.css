@@ -1,0 +1,1616 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --wine: #7b2346;
+  --rose: #d86a91;
+  --pink: #ffe5ed;
+  --cream: #fff8f5;
+  --text: #4a2434;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--cream); color: var(--text);
+  font-family: 'DM Sans', sans-serif; overflow-x: hidden;
+}
+.hidden { display: none !important; }
+.hero {
+  min-height: 100svh; display: grid; place-items: center; position: relative;
+  padding: 30px 18px; color: rgb(246, 243, 243); text-align: center;
+  background: none;background-size:cover;background-repeat: no-repeat;
+}
+.hero-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(43,10,28,.58), rgba(100,20,58,.35), rgba(20,10,25,.62));
+}
+.hero-content { position: relative; z-index: 2; max-width: 780px; animation: rise 1.2s ease both; }
+.eyebrow { text-transform: uppercase; letter-spacing: .19em; font-size: .75rem; font-weight: 600; color: var(--rose); }
+.hero .eyebrow { color: #ffe0eb; }
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+h1 { font-size: clamp(3rem, 8vw, 6.2rem); line-height: 1.05; margin: 18px 0; text-shadow: 0 3px 22px #2c1020; }
+h1 span { color: #ffd1e1; }
+.hero-note { font-size: clamp(1.05rem, 3vw, 1.4rem); margin: 24px 0; }
+.tiny-note { font-size: .82rem; opacity: .88; margin-top: 18px; }
+.main-btn {
+  border: 0; border-radius: 999px; padding: 15px 25px; cursor: pointer;
+  background: linear-gradient(135deg, #ffb6d0, #f16d9c); color: #54152f;
+  font-weight: 700; font-size: 1rem; box-shadow: 0 10px 30px #5c163d40;
+  transition: transform .2s, box-shadow .2s;
+}
+.main-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 35px #5c163d55; }
+.section { padding: 85px 20px; max-width: 1080px; margin: auto; text-align: center; }
+.section h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); margin: 12px 0 18px; color: var(--wine); }
+.section h2 span { color: var(--rose); }
+.section > p:not(.eyebrow) { max-width: 700px; margin: 0 auto 20px; line-height: 1.8; }
+.intro { padding-top: 100px; }
+.section-subtitle { color: #87566b; }
+.timeline { position: relative; margin: 55px auto 0; max-width: 900px; }
+.timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #efb6ca; transform: translateX(-50%); }
+.memory-card { display: flex; align-items: center; gap: 35px; width: 100%; margin: 45px 0; position: relative; text-align: left; }
+.memory-card::before { content: '♥'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #d86a91; background: var(--cream); padding: 9px; z-index: 1; }
+.memory-card.reverse { flex-direction: row-reverse; }
+.memory-photo, .memory-text { width: calc(50% - 35px); }
+.memory-photo { border: 10px solid white; border-radius: 8px; box-shadow: 0 12px 30px #8b47651b; transform: rotate(-1deg); overflow: hidden; }
+.reverse .memory-photo { transform: rotate(1deg); }
+.memory-photo img { display: block; width: 100%; aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:12px; }
+.memory-date { color: var(--rose); font-size: .8rem; font-weight: 700; }
+.memory-text h3 { font-size: 1.7rem; margin: 10px 0; color: var(--wine); }
+.memory-text p { line-height: 1.75; color: #755364; }
+
+
+
+
+/* Interactive Reasons Section */
+
+.reasons-section {text-align: center; padding: 80px 20px;}
+.reasons-intro {max-width: 500px;margin: 20px auto;line-height: 1.8;}
+.reasons-start-btn {background: linear-gradient(135deg, #ff7eb3, #ff4d8d);color: white;border: none;padding: 15px 28px;border-radius: 30px;font-size: 16px; cursor: pointer;box-shadow: 0 8px 25px rgba(255, 77, 141, 0.25);transition: 0.3s;margin: 20px 0;}
+.reasons-start-btn:hover { transform: scale(1.05);}
+.hearts-grid { display: none;grid-template-columns: repeat(5, 1fr);gap: 25px;max-width: 550px;margin: 40px auto;}
+.hearts-grid.show {display: grid;}
+.love-heart {background: transparent;border: none;font-size: 45px;cursor: pointer;position: relative;animation: floatingHeart 2s ease-in-out infinite;transition: 0.3s;}
+.love-heart span {display: block;font-size: 12px;color: #b85b7b;margin-top: 5px;}
+.love-heart:hover {transform: scale(1.25);}
+.love-heart.opened {filter: grayscale(0.5);transform: scale(0.9);}
+
+@keyframes floatingHeart {0%, 100% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}}
+
+.reason-message {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255, 182, 193, 0.15);
+  border: 1px solid rgba(255, 105, 180, 0.3);
+  font-size: 18px;
+  line-height: 1.8;
+  color: #b44b75;
+  min-height: 50px;
+  transition: 0.4s;
+}
+
+.reasons-final {display: none;margin-top: 30px;font-size: 20px; color: #d63384;font-style: italic;
+}
+
+.reasons-final.show {display: block;animation: fadeIn 1s ease;}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;transform: translateY(0);}}
+
+@media (max-width: 600px) {.hearts-grid {grid-template-columns: repeat(3, 1fr);gap: 20px; }
+.love-heart {font-size: 38px;}
+}
+ 
+.letter-reveal {
+  display: block;
+  text-align: center;
+  margin: 40px auto;
+}
+
+.open-letter-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #d96b91, #f2a6bf);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* Love Letter Surprise */
+
+.letter-section {
+  display: none;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.letter-section.show-letter {
+  display: block;
+  animation: fadeInLetter 1.2s ease;
+}
+
+@keyframes fadeInLetter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-intro {
+  color: #b76e79;
+  font-style: italic;
+  margin: 20px 0 40px;
+}
+
+/* Envelope */
+
+.envelope-container {
+  margin: 50px auto;
+  max-width: 350px;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 190px;
+  margin: auto;
+  background: #f8dce5;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #d88da855;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-8px);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #f4c6d5;
+  border-radius: 8px;
+}
+
+.envelope-paper {
+  position: absolute;
+  width: 90%;
+  height: 85%;
+  left: 5%;
+  bottom: 5%;
+  background: #fffaf5;
+  border-radius: 5px;
+  transition: transform 1s ease;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 110px solid #e9aabd;
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 4;
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid #f5d1df;
+  border-right: 140px solid #f5d1df;
+  border-top: 95px solid transparent;
+  border-bottom: 95px solid #e8b2c7;
+  border-radius: 5px;
+  z-index: 3;
+}
+
+.envelope-heart {
+  position: absolute;
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 35px;
+  z-index: 5;
+  transition: opacity 0.5s;
+}
+
+.envelope-btn {
+  margin-top: 35px;
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #d96b91, #f2a6bf);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #d96b9144;
+}
+
+.envelope-hint {
+  color: #b76e79;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+/* Envelope opening */
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-paper {
+  transform: translateY(-100px);
+}
+
+.envelope.open .envelope-heart {
+  opacity: 0;
+}
+
+.envelope-container.opened {
+  display: none;
+}
+
+/* Letter */
+
+/* =================================
+   DREAMY LOVE LETTER EXPERIENCE
+================================= */
+
+.letter-section {
+  display: none;
+  position: relative;
+  padding: 100px 20px 120px;
+  text-align: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 20% 20%, #ffe1ed 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #f9d5e5 0%, transparent 40%),
+    linear-gradient(135deg, #fff4f8, #fce4ec, #fff0f5);
+}
+
+.letter-section.show-letter {
+  display: block;
+  animation: sectionReveal 1.5s ease;
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section heading */
+
+.letter-section h2 {
+  font-family: "Georgia", serif;
+  font-size: clamp(30px, 5vw, 48px);
+  color: #a64269;
+  text-shadow: 0 3px 15px #e8a0bb55;
+  margin: 20px 0;
+}
+
+.letter-section .eyebrow {
+  color: #c16a8b;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.letter-intro {
+  color: #a76b82;
+  font-family: cursive;
+  font-size: 21px;
+  margin-bottom: 45px;
+}
+
+/* Floating hearts background */
+
+.letter-section::before,
+.letter-section::after {
+  content: "♡";
+  position: absolute;
+  color: #e99ab9;
+  opacity: 0.35;
+  font-size: 100px;
+  pointer-events: none;
+  animation: floatHeart 6s ease-in-out infinite;
+}
+
+.letter-section::before {
+  top: 12%;
+  left: 5%;
+}
+
+.letter-section::after {
+  bottom: 10%;
+  right: 5%;
+  font-size: 140px;
+  animation-delay: 2s;
+}
+
+@keyframes floatHeart {
+  0%, 100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+
+  50% {
+    transform: translateY(-25px) rotate(10deg);
+  }
+}
+
+/* =================================
+   ENVELOPE OUTSIDE
+================================= */
+
+.envelope-container {
+  position: relative;
+  margin: 70px auto;
+  width: 320px;
+  perspective: 1000px;
+  z-index: 2;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 215px;
+  margin: auto;
+  background: #e8a4bd;
+  border-radius: 5px;
+
+  box-shadow:
+    0 20px 45px #bc6d9155,
+    0 0 30px #f3b7d055;
+
+  transition: transform 0.6s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+/* Envelope back */
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #f8d7e4, #e9a7c0);
+  border-radius: 5px;
+}
+
+/* Letter paper inside envelope */
+
+.envelope-paper {
+  position: absolute;
+  width: 88%;
+  height: 85%;
+  left: 6%;
+  bottom: 5%;
+
+  background: linear-gradient(135deg, #fffdf6, #fff0f4);
+
+  border: 1px solid #f0cbd8;
+  border-radius: 4px;
+
+  box-shadow: 0 3px 10px #b96b8433;
+
+  transition: transform 1.4s ease;
+}
+
+/* Envelope flap */
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 125px solid #d98ba9;
+
+  transform-origin: top;
+  transition: transform 1s ease;
+
+  z-index: 4;
+}
+
+/* Envelope front folds */
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-left: 160px solid #f3c5d6;
+  border-right: 160px solid #f3c5d6;
+
+  border-top: 107px solid transparent;
+  border-bottom: 107px solid #e8abc2;
+
+  z-index: 3;
+}
+
+/* Heart wax seal */
+
+.envelope-heart {
+  position: absolute;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 55px;
+  height: 55px;
+
+  background: radial-gradient(circle, #e85b86, #a72f59);
+
+  border-radius: 50%;
+  border: 3px solid #f8dce7;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 26px;
+
+  box-shadow:
+    0 5px 15px #96365366,
+    0 0 20px #f4a2c255;
+
+  z-index: 5;
+
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+/* Envelope opening */
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-paper {
+  transform: translateY(-125px);
+}
+
+.envelope.open .envelope-heart {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+}
+
+.envelope-container.opened {
+  display: none;
+}
+
+/* Open envelope button */
+
+.envelope-btn,
+.open-letter-btn {
+  padding: 16px 35px;
+
+  background: linear-gradient(135deg, #bd557e, #ed9fba, #c65b86);
+
+  color: white;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+
+  border: 1px solid #fff0f5;
+  border-radius: 50px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 25px #c65b8644,
+    inset 0 1px 2px #ffffff88;
+
+  transition: all 0.4s ease;
+}
+
+.envelope-btn {
+  margin-top: 35px;
+}
+
+.envelope-btn:hover,
+.open-letter-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 35px #c65b8666;
+}
+
+.envelope-hint {
+  color: #ad6582;
+  font-family: cursive;
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+/* =================================
+   INSIDE LETTER PAPER
+================================= */
+
+.letter {
+  display: none;
+
+  position: relative;
+
+  max-width: 760px;
+  margin: 60px auto;
+  padding: 75px 65px;
+
+  background:
+    radial-gradient(circle at top left, #fff7e7, transparent 40%),
+    radial-gradient(circle at bottom right, #fce9e8, transparent 40%),
+    linear-gradient(135deg, #fffdf5, #fff5e8, #fffaf2);
+
+  border: 1px solid #d9b78c;
+  border-radius: 4px;
+
+  box-shadow:
+    0 20px 60px #8e526122,
+    0 0 35px #e7b2c755,
+    inset 0 0 45px #ead7bd44;
+
+  text-align: left;
+  line-height: 2.1;
+  color: #704c48;
+  font-size: 17px;
+
+  overflow: hidden;
+}
+
+/* Double decorative border */
+
+.letter::before {
+  content: "";
+
+  position: absolute;
+  inset: 15px;
+
+  border: 1px solid #d9a9a5;
+  outline: 1px solid #ead0b0;
+  outline-offset: 5px;
+
+  pointer-events: none;
+}
+
+/* Decorative letter heading */
+
+.letter-text::before {
+  content: "A LETTER WRITTEN WITH LOVE";
+
+  display: block;
+  text-align: center;
+
+  font-size: 11px;
+  letter-spacing: 4px;
+
+  color: #bb7b83;
+
+  margin-bottom: 35px;
+  font-family: Georgia, serif;
+}
+
+/* Decorative floral corners */
+
+.letter-text::after {
+  content: "❀  ♡  ❀";
+
+  display: block;
+  text-align: center;
+
+  color: #c77b91;
+  font-size: 28px;
+
+  margin-top: 30px;
+  letter-spacing: 10px;
+}
+
+/* Letter paragraphs */
+
+.letter-text p {
+  margin-bottom: 25px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.3px;
+}
+
+/* My love */
+
+.letter-text p:first-child {
+  font-family: cursive;
+  font-size: 32px;
+  color: #bd557e;
+}
+
+/* Signature */
+
+.letter-sign {
+  margin-top: 45px;
+  text-align: right;
+
+  font-family: cursive;
+  font-size: 28px;
+
+  color: #bd557e;
+  line-height: 1.8;
+}
+
+/* Letter reveal */
+
+/* =================================
+   DREAMY LOVE LETTER EXPERIENCE
+================================= */
+
+.letter-section {
+  display: none;
+  position: relative;
+  padding: 100px 20px 120px;
+  text-align: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 20% 20%, #ffe1ed 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #f9d5e5 0%, transparent 40%),
+    linear-gradient(135deg, #fff4f8, #fce4ec, #fff0f5);
+}
+
+.letter-section.show-letter {
+  display: block;
+  animation: sectionReveal 1.5s ease;
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section heading */
+
+.letter-section h2 {
+  font-family: "Georgia", serif;
+  font-size: clamp(30px, 5vw, 48px);
+  color: #a64269;
+  text-shadow: 0 3px 15px #e8a0bb55;
+  margin: 20px 0;
+}
+
+.letter-section .eyebrow {
+  color: #c16a8b;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.letter-intro {
+  color: #a76b82;
+  font-family: cursive;
+  font-size: 21px;
+  margin-bottom: 45px;
+}
+
+/* Floating hearts background */
+
+.letter-section::before,
+.letter-section::after {
+  content: "♡";
+  position: absolute;
+  color: #e99ab9;
+  opacity: 0.35;
+  font-size: 100px;
+  pointer-events: none;
+  animation: floatHeart 6s ease-in-out infinite;
+}
+
+.letter-section::before {
+  top: 12%;
+  left: 5%;
+}
+
+.letter-section::after {
+  bottom: 10%;
+  right: 5%;
+  font-size: 140px;
+  animation-delay: 2s;
+}
+
+@keyframes floatHeart {
+  0%, 100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+
+  50% {
+    transform: translateY(-25px) rotate(10deg);
+  }
+}
+
+/* =================================
+   ENVELOPE OUTSIDE
+================================= */
+
+.envelope-container {
+  position: relative;
+  margin: 70px auto;
+  width: 320px;
+  perspective: 1000px;
+  z-index: 2;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 215px;
+  margin: auto;
+  background: #e8a4bd;
+  border-radius: 5px;
+
+  box-shadow:
+    0 20px 45px #bc6d9155,
+    0 0 30px #f3b7d055;
+
+  transition: transform 0.6s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+/* Envelope back */
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #f8d7e4, #e9a7c0);
+  border-radius: 5px;
+}
+
+/* Letter paper inside envelope */
+
+.envelope-paper {
+  position: absolute;
+  width: 88%;
+  height: 85%;
+  left: 6%;
+  bottom: 5%;
+
+  background: linear-gradient(135deg, #fffdf6, #fff0f4);
+
+  border: 1px solid #f0cbd8;
+  border-radius: 4px;
+
+  box-shadow: 0 3px 10px #b96b8433;
+
+  transition: transform 1.4s ease;
+}
+
+/* Envelope flap */
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 125px solid #d98ba9;
+
+  transform-origin: top;
+  transition: transform 1s ease;
+
+  z-index: 4;
+}
+
+/* Envelope front folds */
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  border-left: 160px solid #f3c5d6;
+  border-right: 160px solid #f3c5d6;
+
+  border-top: 107px solid transparent;
+  border-bottom: 107px solid #e8abc2;
+
+  z-index: 3;
+}
+
+/* Heart wax seal */
+
+.envelope-heart {
+  position: absolute;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 55px;
+  height: 55px;
+
+  background: radial-gradient(circle, #e85b86, #a72f59);
+
+  border-radius: 50%;
+  border: 3px solid #f8dce7;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 26px;
+
+  box-shadow:
+    0 5px 15px #96365366,
+    0 0 20px #f4a2c255;
+
+  z-index: 5;
+
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+/* Envelope opening */
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .envelope-paper {
+  transform: translateY(-125px);
+}
+
+.envelope.open .envelope-heart {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+}
+
+.envelope-container.opened {
+  display: none;
+}
+
+/* Open envelope button */
+
+.envelope-btn,
+.open-letter-btn {
+  padding: 16px 35px;
+
+  background: linear-gradient(135deg, #bd557e, #ed9fba, #c65b86);
+
+  color: white;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+
+  border: 1px solid #fff0f5;
+  border-radius: 50px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 25px #c65b8644,
+    inset 0 1px 2px #ffffff88;
+
+  transition: all 0.4s ease;
+}
+
+.envelope-btn {
+  margin-top: 35px;
+}
+
+.envelope-btn:hover,
+.open-letter-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 35px #c65b8666;
+}
+
+.envelope-hint {
+  color: #ad6582;
+  font-family: cursive;
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+/* =================================
+   INSIDE LETTER PAPER
+================================= */
+
+.letter {
+  display: none;
+
+  position: relative;
+
+  max-width: 760px;
+  margin: 60px auto;
+  padding: 75px 65px;
+
+  background:
+    radial-gradient(circle at top left, #fff7e7, transparent 40%),
+    radial-gradient(circle at bottom right, #fce9e8, transparent 40%),
+    linear-gradient(135deg, #fffdf5, #fff5e8, #fffaf2);
+
+  border: 1px solid #d9b78c;
+  border-radius: 4px;
+
+  box-shadow:
+    0 20px 60px #8e526122,
+    0 0 35px #e7b2c755,
+    inset 0 0 45px #ead7bd44;
+
+  text-align: left;
+  line-height: 2.1;
+  color: #704c48;
+  font-size: 17px;
+
+  overflow: hidden;
+}
+
+/* Double decorative border */
+
+.letter::before {
+  content: "";
+
+  position: absolute;
+  inset: 15px;
+
+  border: 1px solid #d9a9a5;
+  outline: 1px solid #ead0b0;
+  outline-offset: 5px;
+
+  pointer-events: none;
+}
+
+/* Decorative letter heading */
+
+.letter-text::before {
+  content: "A LETTER WRITTEN WITH LOVE";
+
+  display: block;
+  text-align: center;
+
+  font-size: 11px;
+  letter-spacing: 4px;
+
+  color: #bb7b83;
+
+  margin-bottom: 35px;
+  font-family: Georgia, serif;
+}
+
+/* Decorative floral corners */
+
+.letter-text::after {
+  content: "❀  ♡  ❀";
+
+  display: block;
+  text-align: center;
+
+  color: #c77b91;
+  font-size: 28px;
+
+  margin-top: 30px;
+  letter-spacing: 10px;
+}
+
+/* Letter paragraphs */
+
+.letter-text p {
+  margin-bottom: 25px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.3px;
+}
+
+/* My love */
+
+.letter-text p:first-child {
+  font-family: cursive;
+  font-size: 32px;
+  color: #bd557e;
+}
+
+/* Signature */
+
+.letter-sign {
+  margin-top: 45px;
+  text-align: right;
+
+  font-family: cursive;
+  font-size: 28px;
+
+  color: #bd557e;
+  line-height: 1.8;
+}
+
+/* Letter reveal */
+
+.letter.visible {
+  display: block;
+  animation: paperReveal 2s ease;
+}
+
+@keyframes paperReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(100px) scale(0.9);
+    filter: blur(5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Mobile design */
+
+@media (max-width: 600px) {
+
+  .letter-section {
+    padding: 75px 15px;
+  }
+
+  .envelope-container,
+  .envelope {
+    width: 270px;
+  }
+
+  .envelope {
+    height: 185px;
+  }
+
+  .envelope-flap {
+    border-left-width: 135px;
+    border-right-width: 135px;
+    border-top-width: 105px;
+  }
+
+  .envelope-front {
+    border-left-width: 135px;
+    border-right-width: 135px;
+    border-top-width: 92px;
+    border-bottom-width: 92px;
+  }
+
+  .letter {
+    padding: 60px 30px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .letter-text p:first-child {
+    font-size: 26px;
+  }
+
+  .letter-sign {
+    font-size: 23px;
+  }
+}
+   
+
+.letter-sparkle {
+  display: inline-block;
+  margin: 15px auto 35px;
+  padding: 12px 22px;
+
+  border: 1px solid #e8b1c7;
+  border-radius: 50px;
+
+  background: #fff7fa;
+  color: #bd557e;
+
+  font-family: cursive;
+  font-size: 18px;
+
+  box-shadow: 0 0 20px #e8a0bb44;
+
+  animation: sparkleGlow 3s ease-in-out infinite;
+}
+
+@keyframes sparkleGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px #e8a0bb33;
+  }
+
+  50% {
+    box-shadow: 0 0 35px #e8a0bb88;
+  }
+}
+
+ 
+/* Birthday Wish Surprise */
+
+.birthday-section {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 25px;
+}
+
+.wish-intro {
+  line-height: 1.9;
+  margin: 25px 0;
+}
+
+.birthday-cake {
+  margin: 35px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.5s ease;
+}
+
+.candles {
+  display: flex;
+  gap: 15px;
+  font-size: 30px;
+  margin-bottom: -5px;
+}
+
+.cake {
+  font-size: 85px;
+  filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.3));
+}
+
+.wish-hint {
+  line-height: 1.8;
+  font-style: italic;
+  opacity: 0.85;
+  margin: 25px 0;
+}
+
+.wish-message {
+  max-width: 600px;
+  margin: 35px auto 0;
+  line-height: 2;
+  opacity: 0;
+  transform: translateY(25px);
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.wish-message.show {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 1000px;
+}
+
+.wish-message h3 {
+  color: #e75480;
+  margin: 25px 0;
+}
+
+.final-love {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e75480;
+  margin-top: 30px;
+}
+
+.birthday-section.celebrating .birthday-cake {
+  animation: cakeGlow 1.5s ease infinite alternate;
+}
+
+.birthday-section.celebrating .cake {
+  filter: drop-shadow(0 0 25px #ff69b4);
+}
+
+.birthday-section.celebrating .candle {
+  animation: candleGlow 0.5s infinite alternate;
+}
+
+@keyframes cakeGlow {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes candleGlow {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.8);
+  }
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: 10%;
+  pointer-events: none;
+  animation: heartFloat 4s ease-in forwards;
+  z-index: 2;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-350px) scale(1.5) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+.reasons-section { background: #fff0f5; max-width: none; }
+.reasons-grid { max-width: 900px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; text-align: left; }
+.reason { padding: 20px; background: white; border-radius: 16px; color: var(--rose); font-weight: 700; box-shadow: 0 8px 20px #8b476510; }
+.reason span { display: block; color: var(--text); font-weight: 500; margin-top: 8px; line-height: 1.5; }
+
+.video-wrap { max-width: 750px; margin: 30px auto 0; }
+.video-wrap video { width: 100%; max-height: 75vh; border-radius: 18px; box-shadow: 0 15px 40px #57203b30; background: #1b0d15; }
+.video-caption { color: var(--rose); font-family: 'Playfair Display', serif; font-size: 1.25rem; }
+.video-section video {
+  width: 100%;
+  max-width: 650px;
+  display: block;
+  margin: 25px auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(255, 80, 130, 0.25);
+}
+footer { padding: 45px 20px; text-align: center; color: var(--wine); font-family: 'Playfair Display', serif; line-height: 1.8; }
+footer span { font-family: 'DM Sans', sans-serif; font-size: .85rem; color: #986a7e; }
+.music-btn { position: fixed; right: 16px; bottom: 16px; z-index: 5; border: 1px solid #f4c5d8; background: #fff8f5eF; color: var(--wine); border-radius: 99px; padding: 11px 16px; cursor: pointer; box-shadow: 0 5px 20px #50203920; }
+.heart { position: fixed; bottom: -30px; z-index: 0; pointer-events: none; color: #e98aaa; opacity: .55; animation: floatUp linear forwards; }
+main { position: relative; z-index: 1; }
+@keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatUp { to { transform: translateY(-110vh) rotate(30deg); opacity: 0; } }
+@media (max-width: 700px) {
+  .section { padding: 65px 18px; }
+  .timeline::before { left: 15px; }
+  .memory-card, .memory-card.reverse { flex-direction: column; align-items: stretch; padding-left: 35px; gap: 18px; }
+  .memory-card::before { left: 15px; top: 22px; transform: translate(-50%,0); }
+  .memory-photo, .memory-text { width: 100%; }
+  .memory-photo, .reverse .memory-photo { transform: rotate(0); }
+  .reasons-grid { grid-template-columns: 1fr; }
+  .hero { background-position: center; }
+}
+
+/* Romantic Password Opening Screen */
+.password-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    linear-gradient(
+      rgba(255, 225, 239, 0.88),
+      rgba(255, 190, 220, 0.94)
+    ),
+    url("assets/cover.jpg") center/cover no-repeat;
+}
+
+.password-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 28px;
+  border-radius: 25px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 15px 50px rgba(180, 60, 110, 0.2);
+}
+
+.password-heart {
+  font-size: 55px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.password-subtitle {
+  color: #b65a81;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.password-card h1 {
+  color: #b83269;
+  font-size: 30px;
+  line-height: 1.4;
+  margin: 20px 0;
+}
+
+.password-card h1 span {
+  color: #e45b91;
+}
+
+.password-message {
+  color: #86536a;
+  margin-bottom: 25px;
+}
+
+.password-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #f0b4cd;
+  border-radius: 12px;
+  outline: none;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.password-card input:focus {
+  border-color: #d84d86;
+}
+
+.password-card button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #e65b96, #bd3471);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.password-card button:hover {
+  transform: scale(1.02);
+}
+
+#passwordError {
+  display: none;
+  color: #d6336c;
+  margin-top: 18px;
+}
+
+.password-footer {
+  margin-top: 25px;
+  color: #b65a81;
+  font-size: 13px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@media (max-width: 480px) {
+  .password-card {
+    padding: 30px 22px;
+  }
+
+  .password-card h1 {
+    font-size: 26px;
+  }
+}
+
+
+
+
+
+/* ===== Romantic Password Login Screen ===== */
+
+.password-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      rgba(255, 225, 239, 0.85),
+      rgba(255, 190, 220, 0.92)
+    ),
+    url("assets/cover.jpg") center/cover no-repeat;
+}
+
+/* Login Card */
+
+.password-card {
+  width: 100%;
+  max-width: 440px;
+
+  padding: 40px 28px;
+  box-sizing: border-box;
+
+  border-radius: 25px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 15px 50px rgba(180, 60, 110, 0.2);
+
+  animation: loginFade 1s ease;
+}
+
+/* Heading */
+
+.password-card h1 {
+  color: #b83269;
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.password-card p {
+  color: #86536a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Login Inputs */
+
+.password-card input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 15px;
+  margin-top: 15px;
+
+  border: 1px solid #f0b4cd;
+  border-radius: 12px;
+
+  outline: none;
+  background: #fffafd;
+
+  font-size: 16px;
+  text-align: center;
+
+  transition: 0.3s;
+}
+
+.password-card input:focus {
+  border-color: #d84d86;
+
+  box-shadow:
+    0 0 10px rgba(216, 77, 134, 0.15);
+}
+
+/* Login Button */
+
+.password-card button {
+  width: 100%;
+
+  padding: 15px;
+  margin-top: 22px;
+
+  border: none;
+  border-radius: 30px;
+
+  background:
+    linear-gradient(135deg, #e65b96, #bd3471);
+
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(189, 52, 113, 0.2);
+
+  transition: 0.3s;
+}
+
+.password-card button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 25px rgba(189, 52, 113, 0.3);
+}
+
+/* Error Message */
+
+#loginError {
+  color: #d6336c;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+/* Romantic Background Hearts */
+
+.password-screen::before {
+  content: "♡  ♥  ♡  ♥  ♡";
+
+  position: absolute;
+  top: 8%;
+  left: 0;
+  right: 0;
+
+  text-align: center;
+
+  color: rgba(220, 70, 130, 0.3);
+  font-size: 28px;
+
+  pointer-events: none;
+}
+
+/* Fade Animation */
+
+@keyframes loginFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  .password-card {
+    padding: 30px 22px;
+    border-radius: 22px;
+  }
+
+  .password-card h1 {
+    font-size: 25px;
+  }
+
+  .password-card p {
+    font-size: 14px;
+  }
+
+  .password-card input {
+    font-size: 16px;
+  }
+}

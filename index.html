@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Private Login Screen -->
+<div id="loginScreen" class="password-screen" style="display:flex;">
+  <div class="password-card">
+    <h1>This little world is only for you ❤️</h1>
+    <p>A little surprise, made with all my love 💌</p>
+
+    <input
+      type="email"
+      id="loginEmail"
+      placeholder="Your email address"
+    />
+
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Enter your secret password"
+    />
+
+    <button id="loginBtn">Unlock My Love Story 💕</button>
+
+    <p id="loginError"></p>
+  </div>
+</div>
+
+<!-- Password Opening Screen -->
+<div id="passwordScreen" class="password-screen" style="display:none;">
+  <div class="password-card">
+    <div class="password-heart">💗</div>
+    <p class="password-subtitle">A little surprise, made with all my love</p>
+    <h1>This little world<br /><span>is only for you ❤️</span>
+    </h1>
+    <p class="password-message"> I've created something special just for you...</p>
+    <input
+      type="password"
+      id="secretPassword"
+      placeholder="Enter your secret password 💌"
+    />
+    <button id="unlockBtn">Unlock My Love Story 💕</button>
+    <p id="passwordError"> Oops! That's not our secret password 🥺</p>
+    <div class="password-footer">Made with all my love ❤️</div>
+  </div>
+</div>
+
+  <audio id="bgMusic" loop>
+    <!-- Add your music file as music.mp3 in this folder -->
+    <source data-audio="Un-Vizhigalil.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <!-- Opening screen -->
+  <section class="hero" id="hero">
+    <!-- Replace assets/cover.jpg with your favorite couple photo -->
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <p class="eyebrow">A little surprise, made with all my love</p>
+      <h1>Happy Birthday,<br /><span>My Love ❤️</span></h1>
+      <p class="hero-note">I made something special just for you…</p>
+      <button class="main-btn" id="startBtn">Start Our Love Story 💌</button>
+      <p class="tiny-note">A journey through us, our memories, and my heart.</p>
+    </div>
+  </section>
+
+  <main id="story" class="hidden">
+    <section class="intro section">
+      <p class="eyebrow">To my favorite person</p>
+      <h2>Every love story is beautiful,<br /><span>but ours is my favorite.</span></h2>
+      <p>From the very beginning to this moment, every memory with you has become a little piece of my heart.</p>
+    </section>
+
+      <div class="timeline">
+        <article class="memory-card">
+          <div class="memory-photo"><img data-photo="5.jpeg" alt="Our first memory" /></div>
+          <div class="memory-text">
+            <span class="memory-date">The beginning ✨</span>
+            <h3>Our First Memory</h3>
+            <p> h Mama, do you remember this photo? ❤️ We took it just before my birthday, and little did we know it would become the beginning of our beautiful love story. 💗</p>
+          </div>
+        </article>
+
+        <article class="memory-card reverse">
+          <div class="memory-photo"><img data-photo="3.jpeg" alt="A special memory together" /></div>
+          <div class="memory-text">
+            <span class="memory-date">A moment I keep close 💗</span>
+            <h3>When You Became Special</h3>
+            <p> After spending the whole day together, the next day you had to leave, and we were going back to long distance again. You tried to hold back your tears, but seeing you cry made me cry too. 🥺❤️ I still remember that day, the way you loved me, how much you were going to miss me, and how hard it was for both of us to say goodbye. Those memories are still so close to my heart. 💗</p>
+          </div>
+        </article>
+
+
+        <article class="memory-card">
+          <div class="memory-photo"><img data-photo="13.jpeg" alt="Our special moment" /></div>
+          <div class="memory-text">
+            <span class="memory-date">My Favourite Day</span>
+            <h3>Our Special Moment</h3>
+            <p> This is one of the most special memories of my life. ❤️ The day you proposed to me with a ring, kneeling down in a peaceful green place, just like a scene from a movie. 🥹 I   know you are not someone who usually does these kinds of things, but you did it all for me and poured out everything you felt in your heart. That moment means more to me than words can ever express. Thank you, Kalai, for making that day one of the most beautiful and unforgettable days of my life. 💍❤️</p>
+          </div>
+        </article>
+
+
+         <article class="memory-card reverse">
+          <div class="memory-photo"><img data-photo="pic.jpeg" alt="A special memory together" /></div>
+          <div class="memory-text">
+            <span class="memory-date">Forever Us 💗</span>
+            <h3>Our Little World</h3>
+            <p>In a world full of people, somehow my heart found its home in you. Every moment with you becomes a memory I wish to live forever.</p>
+          </div>
+        </article>
+
+
+        <article class="memory-card">
+          <div class="memory-photo"><img data-photo="Tirumala.jpeg" alt="A happy memory together" /></div>
+          <div class="memory-text">
+            <span class="memory-date">A Blessed Memory 🙏</span>
+            <h3>Our Tirumala Trip</h3>
+            <p>Our beautiful journey to Tirumala, walking hand in hand in the divine presence of Lord Venkateswara. 🙏❤️
+  Deep in my heart, I prayed for one beautiful thing — may Balaji always bless our love, keep us together through every chapter of life, and let me hold your hand in every lifetime. 🥹✨</p>
+          </div>
+        </article>
+
+
+        <article class="memory-card reverse">
+          <div class="memory-photo"><img data-photo="bdy.jpeg" alt="A happy memory together" /></div>
+          <div class="memory-text">
+            <span class="memory-date">My Happiness 🥰</span>
+            <h3>Another Beautiful Day</h3>
+            <p>On your last birthday,the day filled with surprises, little gifts, happy tears, and unforgettable love. ❤️</p>
+          </div>
+        </article>
+
+
+
+        <article class="memory-card ">
+          <div class="memory-photo"><img data-photo="11.jpeg" alt="A happy memory together" /></div>
+          <div class="memory-text">
+            <span class="memory-date">One of my favorite days 🥰</span>
+            <h3>A Memory I Always Smile About</h3>
+            <p>Our Pondicherry long drive was filled with endless laughter, little adventures, and beautiful moments together. ❤️ We had so much fun, and every second became a memory I'll cherish forever. Some days stay in your mind, but this one will always live in my heart. 💗</p>
+          </div>
+        </article>
+
+        <article class="memory-card reverse">
+          <div class="memory-photo"><img data-photo="9.jpeg" alt="Our latest photo" /></div>
+          <div class="memory-text">
+            <span class="memory-date">Today, and always ❤️</span>
+            <h3>Still Choosing You</h3>
+            <p>And here we are today—with more memories to make, more love to give, and a future to look forward to.And my favorite story will always be us.</p>
+          </div>
+        </article>
+
+          <article class="memory-card ">
+          <div class="memory-photo"><img data-photo="wed.jpeg" alt="Our latest photo" /></div>
+          <div class="memory-text">
+            <span class="memory-date">Our Future Dream 💍</span>
+            <h3>One Day, Forever Us</h3>
+            <p> hOne day, I dream of seeing us like this,standing together as forever begins.Until that day, you're already my favorite person and my forever wish. ❤️</p>
+          </div>
+        </article>
+
+
+      </div>
+    </section>
+
+    <!-- Reasons section -->
+    <section class="section reasons-section" id = "reasons">
+      <p class="eyebrow">A little list from my heart 💌</p>
+      <h2>10 Reasons Why I Love You 💕</h2>
+      <p class = "reasons-intro"> There are 10 little pieces of my heart waiting for you.
+       Click each heart to discover why you're my favorite person. ❤️</p>
+      <button class ="reasons-start-btn" id = "startReasons"> Why You're My Favorite Person 💗 </button>
+      <div class="hearts-grid" id = "heartsGrid">
+        <button class="love-heart" data-index="0">💗 <span>01</span></button>
+        <button class="love-heart" data-index="1">💗 <span>02</span></button>
+        <button class="love-heart" data-index="2">💗 <span>03</span></button>
+        <button class="love-heart" data-index="3">💗 <span>04</span></button>
+        <button class="love-heart" data-index="4">💗 <span>05</span></button>
+        <button class="love-heart" data-index="5">💗 <span>06</span></button>
+        <button class="love-heart" data-index="6">💗 <span>07</span></button>
+        <button class="love-heart" data-index="7">💗 <span>08</span></button>
+        <button class="love-heart" data-index="8">💗 <span>09</span></button>
+        <button class="love-heart" data-index="9">💗 <span>10</span></button>
+      </div>
+      <div class="reason-message" id="reasonMessage">
+       <p>Every little heart holds a reason why I love you. ❤️</p>
+      </div>
+      <p class ="reasons-final" id = "reasonsFinal">And after all these reasons, I still fall in love with you every single day. ❤️</p>
+        <!-- Button to reveal the letter -->
+     <div class="letter-reveal">
+      <button class="open-letter-btn" onclick="showLoveLetter()">
+         Open Your Letter 💌
+      </button>
+       </div>
+    
+    </section>
+
+    <!-- Love letter -->
+    <section class="section letter-section" id = "loveLetterSection">
+      <p class="eyebrow">Open when you need a reminder ❤️</p>
+      <h2>A Letter From My Heart 💌</h2>
+      <div class="letter-sparkle">✨ A little piece of my heart, just for you ✨</div>
+      <p class="letter-intro">I have something special to tell you... </p>
+       <!-- Sealed Envelope -->
+      <div class="envelope-container" id="envelopeContainer">
+       <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-paper"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-heart">❤️</div>
+       </div>
+       <button class="envelope-btn" id="envelopeBtn"
+         onclick="openEnvelope()">
+          Open My Heart 💌</button>
+
+       <p class="envelope-hint">Click the envelope to open your letter</p> 
+
+      </div>
+      <div class="letter" id="letterContent">
+        <div class ="letter-text" id = "letterText"></div>
+        <p class="letter-sign">Forever your girl, ❤️<br />Harshi</p>
+      </div>
+    </section>
+
+    <!-- Birthday surprise -->
+    <section class="section birthday-section" id="birthdayWish">
+      <p class="eyebrow">💌 And now, my birthday boy...</p>
+      <h2>Close Your Eyes & Make a Wish ✨</h2>
+      <p class = "wish-intro"> It's your special day, my love. ❤️<br> 
+                        Close your eyes, make a wish,<br> and let the universe hear your heart.</p>
+       <div class="birthday-cake" id="birthdayCake">
+         <div class="candles">
+            <span class="candle">🕯️</span>
+            <span class="candle">🕯️</span>
+            <span class="candle">🕯️</span>
+         </div>
+         <div class="cake">🎂</div>
+       </div>
+
+        <p class="wish-hint">One little wish from you,<br> and one big wish from me... 💗</p>
+      <button class="main-btn" id="wishBtn">Make Your Wish ,My Love✨</button>
+       <div id="wishMessage" class="wish-message">
+         <h3>My Wish for You ❤️</h3>
+          <p>I hope all your dreams come true, my love.And if I could make one wish today,it would be to stay beside you forever, hold your hand through every chapter of life,and never have to say goodbye again. 🥺 </p>  
+          <p>Until all our wishes come true,remember that you will always have me,loving you from near or far. ❤️</p>
+          <h3>Happy Birthday, My Everything! 🎂</h3>
+          <p class="final-love">I Love You, Kalai ❤️</p>
+      </div>
+    </section>
+
+    <!-- Final video -->
+    <section class="section video-section">
+      <p class="eyebrow">The last surprise is just for you</p>
+      <h2>A Message From Me to You 🎥</h2>
+      <p>There are some things I wanted to say while looking right at you…</p>
+      <button class="main-btn" id="videoBtn">Play My Birthday Message ❤️</button>
+      <div class="video-wrap hidden" id="videoWrap">
+        <!-- Replace birthday-video.mp4 with your own video file -->
+        <video id="birthdayVideo" controls playsinline>
+          <source data-video="birth.mp4" type="video/mp4" />
+          Your browser does not support this video.
+        </video>
+        <p class="video-caption">I love you more than these words can say. Happy Birthday, my love! ❤️</p>
+      </div>
+    </section>
+
+    <footer>
+      Made with all my love, just for you ❤️<br />
+      <span>Our story is still being written…</span>
+    </footer>
+  </main>
+
+  <button id="musicBtn" class="music-btn hidden" aria-label="Toggle background music">🎵 Play Music</button>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
